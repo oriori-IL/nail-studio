@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניהול | <%= s.business_name %></title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&display=swap">
+<link rel="stylesheet" href="/static/css/site.css?v=<%= v %>">
+<link rel="stylesheet" href="/static/css/admin.css?v=<%= v %>">
+</head>
+<body class="admin">
+<aside class="side">
+  <a class="brand" href="/" target="_blank" rel="noopener" title="צפייה באתר"><span class="brand-name"><%= s.business_name %></span><span class="brand-sub">ממשק ניהול</span></a>
+  <nav class="side-nav" data-nav aria-label="ניווט ניהול">
+    <a href="#overview">סקירה</a>
+    <a href="#bookings">תורים <span class="pill" data-pending-count hidden></span></a>
+    <a href="#customers">לקוחות</a>
+    <a href="#services">טיפולים ומחירון</a>
+    <a href="#gallery">גלריה</a>
+    <a href="#availability">שעות וחסימות</a>
+    <a href="#testimonials">המלצות</a>
+    <a href="#settings">הגדרות</a>
+  </nav>
+  <div class="side-foot">
+    <a href="/" target="_blank" rel="noopener">צפייה באתר</a>
+    <button type="button" class="linkish" data-logout>התנתקות</button>
+  </div>
+</aside>
+<main class="panel" id="main" data-view tabindex="-1"></main>
+
+<dialog class="modal" data-modal>
+  <form method="dialog" class="modal-inner" data-modal-form novalidate>
+    <div class="modal-head"><h2 data-modal-title></h2><button type="button" class="x" data-modal-close aria-label="סגירה">×</button></div>
+    <div class="modal-body" data-modal-body></div>
+    <p class="form-error" data-modal-error role="alert" hidden></p>
+    <div class="modal-foot" data-modal-foot></div>
+  </form>
+</dialog>
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+<script src="/static/js/admin.js?v=<%= v %>" defer></script>
+</body>
+</html>

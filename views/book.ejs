@@ -1,0 +1,93 @@
+<%- include('partials/head') %>
+<body class="page-book">
+<%- include('partials/header') %>
+<main id="main">
+<section class="page-hero compact">
+  <div class="wrap">
+    <h1 class="page-title">קביעת תור</h1>
+    <p class="lead">שלושה צעדים קצרים. מוצגות רק שעות שפנויות באמת.</p>
+  </div>
+</section>
+
+<section class="booking">
+  <div class="wrap booking-grid">
+    <form class="booking-form" data-booking novalidate data-preselect="<%= preselect || '' %>" data-wa="<%= s.whatsapp %>" data-business="<%= s.business_name %>" data-address="<%= s.address %>" data-auto="<%= s.auto_confirm ? 1 : 0 %>">
+      <fieldset class="step" data-step="1">
+        <legend><span class="step-no">1</span>בחירת טיפול</legend>
+        <div class="svc-list">
+          <% services.forEach((sv) => { %>
+          <label class="svc">
+            <input type="radio" name="service_id" value="<%= sv.id %>" data-name="<%= sv.name %>" data-price="<%= sv.price %>" data-from="<%= sv.price_from ? 1 : 0 %>" data-duration="<%= sv.duration_min %>" data-duration-label="<%= fmtDuration(sv.duration_min) %>">
+            <span class="svc-body">
+              <span class="svc-name"><%= sv.name %></span>
+              <span class="svc-desc"><%= sv.description %></span>
+            </span>
+            <span class="svc-side">
+              <span class="svc-price"><%= sv.price_from ? 'החל מ-' : '' %>₪<%= sv.price %></span>
+              <span class="svc-dur"><%= fmtDuration(sv.duration_min) %></span>
+            </span>
+          </label>
+          <% }) %>
+        </div>
+        <% if (!services.length) { %><p class="empty">כרגע אין טיפולים פתוחים להזמנה אונליין. אפשר לכתוב לנו ב-<a href="<%= waLink('') %>">WhatsApp</a>.</p><% } %>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" disabled>
+        <legend><span class="step-no">2</span>תאריך ושעה</legend>
+        <div class="cal" data-cal>
+          <div class="cal-head">
+            <button type="button" class="cal-nav" data-cal-prev aria-label="החודש הקודם">›</button>
+            <div class="cal-title" data-cal-title aria-live="polite"></div>
+            <button type="button" class="cal-nav" data-cal-next aria-label="החודש הבא">‹</button>
+          </div>
+          <div class="cal-week" aria-hidden="true"><span>א׳</span><span>ב׳</span><span>ג׳</span><span>ד׳</span><span>ה׳</span><span>ו׳</span><span>ש׳</span></div>
+          <div class="cal-days" data-cal-days role="grid"></div>
+        </div>
+        <div class="times-wrap">
+          <h3 class="times-title" data-times-title>בחרו תאריך כדי לראות שעות פנויות</h3>
+          <div class="times" data-times role="radiogroup" aria-label="שעות פנויות"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="3" disabled>
+        <legend><span class="step-no">3</span>הפרטים שלך</legend>
+        <div class="fields">
+          <label class="field"><span>שם מלא</span><input name="customer_name" autocomplete="name" required minlength="2" maxlength="60"></label>
+          <label class="field"><span>טלפון נייד</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="050-1234567" maxlength="20"></label>
+          <label class="field field-wide"><span>הערות <em>(לא חובה)</em></span><textarea name="notes" rows="3" maxlength="500" placeholder="למשל: יש לי ג׳ל ממקום אחר, רוצה פרנץ׳ לבן"></textarea></label>
+          <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="form-error" data-error role="alert" hidden></p>
+        <button type="submit" class="btn btn-ink btn-lg btn-block" data-submit>אישור וקביעת התור</button>
+        <p class="fine"><%= s.cancellation_policy %></p>
+      </fieldset>
+    </form>
+
+    <aside class="summary" data-summary aria-live="polite">
+      <h2 class="summary-title">התור שלך</h2>
+      <dl>
+        <div><dt>טיפול</dt><dd data-sum="service">טרם נבחר</dd></div>
+        <div><dt>מועד</dt><dd data-sum="when">טרם נבחר</dd></div>
+        <div><dt>משך</dt><dd data-sum="duration">-</dd></div>
+        <div class="sum-total"><dt>מחיר</dt><dd data-sum="price">-</dd></div>
+      </dl>
+    </aside>
+
+    <div class="success" data-success hidden tabindex="-1">
+      <div class="success-mark" aria-hidden="true"></div>
+      <h2 class="h2" data-success-title>התור נקבע</h2>
+      <p class="lead" data-success-text></p>
+      <dl class="success-details" data-success-details></dl>
+      <div class="success-actions">
+        <button type="button" class="btn btn-ink" data-ics>הוספה ליומן</button>
+        <a class="btn btn-line" data-wa-confirm target="_blank" rel="noopener">שליחת הודעה ב-WhatsApp</a>
+        <a class="link-quiet" href="/book">קביעת תור נוסף</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<%- include('partials/footer') %>
+<script src="/static/js/book.js?v=<%= v %>" defer></script>
+</body>
+</html>

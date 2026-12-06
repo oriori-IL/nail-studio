@@ -1,0 +1,146 @@
+<%- include('partials/head') %>
+<body class="page-home">
+<%- include('partials/header') %>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker"><%= s.tagline %></p>
+      <h1 class="hero-title"><%= s.hero_title %></h1>
+      <p class="hero-lead"><%= s.hero_subtitle %></p>
+      <div class="hero-actions">
+        <a class="btn btn-ink btn-lg" href="/book">לקביעת תור</a>
+        <a class="link-quiet" href="/services">למחירון המלא</a>
+      </div>
+      <% if (next) { %>
+      <a class="next-slot" href="/book?service=<%= next.service.id %>">
+        <span class="next-dot" aria-hidden="true"></span>
+        <span>התור הפנוי הבא ל<%= next.service.name %>:
+          <strong><%= next.isToday ? 'היום' : next.isTomorrow ? 'מחר' : fmtDate(next.date) %> ב-<%= next.time %></strong></span>
+      </a>
+      <% } %>
+    </div>
+    <div class="hero-visual">
+      <div class="nail-frame hero-frame">
+        <img src="<%= s.hero_image %>" alt="יד עם ציפורניים בגוון ורוד בהיר על בד לבן רך" fetchpriority="high" width="1100" height="1400">
+      </div>
+      <span class="nail-outline" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="about-img arch">
+      <img src="<%= s.about_image %>" alt="מניקוריסטית מטפלת בציפורניים של לקוחה" loading="lazy" width="900" height="1100">
+    </div>
+    <div class="about-copy">
+      <h2 class="h2"><%= s.about_title %></h2>
+      <p class="lead"><%= s.about_text %></p>
+      <ul class="pillars">
+        <li><strong>כלים מעוקרים</strong><span>ערכה סגורה ומעוקרת לכל לקוחה, וקובץ חדש בכל טיפול.</span></li>
+        <li><strong>חומרים מקצועיים</strong><span>ג׳לים היפואלרגניים ומעל מאה גוונים לבחירה.</span></li>
+        <li><strong>זמן רק בשבילך</strong><span>לקוחה אחת בכל פעם, בלי המתנה ובלי לחץ.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2">הטיפולים</h2>
+      <a class="link-quiet" href="/services">כל הפרטים והשאלות הנפוצות</a>
+    </div>
+    <ul class="menu">
+      <% services.forEach((sv) => { %>
+      <li class="menu-item">
+        <div class="menu-row">
+          <h3 class="menu-name"><%= sv.name %></h3>
+          <span class="menu-leader" aria-hidden="true"></span>
+          <span class="menu-price"><%= sv.price_from ? 'החל מ-' : '' %>₪<%= sv.price %></span>
+        </div>
+        <div class="menu-meta">
+          <p><%= sv.description %></p>
+          <span class="menu-duration"><%= fmtDuration(sv.duration_min) %></span>
+          <a class="menu-book" href="/book?service=<%= sv.id %>" aria-label="קביעת תור ל<%= sv.name %>">לקביעת תור</a>
+        </div>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<% if (gallery.length) { %>
+<section class="works">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2">עבודות נבחרות</h2>
+      <a class="link-quiet" href="/gallery">לגלריה המלאה</a>
+    </div>
+    <div class="works-grid" data-gallery>
+      <% gallery.forEach((g, i) => { %>
+      <button type="button" class="work work-<%= i %>" data-full="<%= g.src %>" data-caption="<%= g.title %>">
+        <img src="<%= g.thumb || g.src %>" alt="<%= g.title || 'עבודת ציפורניים' %>" loading="lazy">
+      </button>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (testimonials.length) { %>
+<section class="voices">
+  <div class="wrap">
+    <h2 class="h2">מה לקוחות מספרות</h2>
+    <div class="voices-track" tabindex="0" aria-label="המלצות לקוחות">
+      <% testimonials.forEach((t) => { %>
+      <figure class="voice">
+        <blockquote><%= t.text %></blockquote>
+        <figcaption><strong><%= t.name %></strong><% if (t.detail) { %><span><%= t.detail %></span><% } %></figcaption>
+      </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <h2 class="h2">בוחרים טיפול, תאריך ושעה. זה הכול.</h2>
+    <p>היומן באתר מציג רק שעות פנויות באמת ומתעדכן ברגע שתור נקבע.</p>
+    <a class="btn btn-ink btn-lg" href="/book">לקביעת תור</a>
+  </div>
+</section>
+
+<section class="contact-strip" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="h2">איך מגיעים</h2>
+      <p class="lead"><%= s.address %></p>
+      <p class="muted"><%= s.area_note %></p>
+      <div class="contact-actions">
+        <a class="btn btn-line" href="https://waze.com/ul?q=<%= encodeURIComponent(s.address) %>" target="_blank" rel="noopener">ניווט ב-Waze</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(s.address) %>" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="h3">שעות פעילות</h3>
+      <%- include('partials/hours', { hours }) %>
+    </div>
+    <div>
+      <h3 class="h3">דברו איתי</h3>
+      <ul class="contact-list">
+        <li><a href="tel:<%= s.phone.replace(/[^\d+]/g, '') %>"><span>טלפון</span><bdi dir="ltr"><%= s.phone %></bdi></a></li>
+        <li><a href="<%= waLink('') %>" target="_blank" rel="noopener"><span>WhatsApp</span><bdi>לשליחת הודעה</bdi></a></li>
+        <% if (s.instagram) { %><li><a href="https://instagram.com/<%= s.instagram %>" target="_blank" rel="noopener"><span>Instagram</span><bdi dir="ltr">@<%= s.instagram %></bdi></a></li><% } %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

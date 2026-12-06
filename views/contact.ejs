@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/header') %>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-title">יצירת קשר</h1>
+    <p class="lead">הכי מהיר לתפוס אותי ב-WhatsApp. בין טיפולים אני עונה תוך שעה בערך.</p>
+  </div>
+</section>
+<section class="contact-page">
+  <div class="wrap contact-page-grid">
+    <div class="contact-card">
+      <ul class="contact-list big">
+        <li><a href="tel:<%= s.phone.replace(/[^\d+]/g, '') %>"><span>טלפון</span><bdi dir="ltr"><%= s.phone %></bdi></a></li>
+        <li><a href="<%= waLink('') %>" target="_blank" rel="noopener"><span>WhatsApp</span><bdi>לשליחת הודעה</bdi></a></li>
+        <% if (s.instagram) { %><li><a href="https://instagram.com/<%= s.instagram %>" target="_blank" rel="noopener"><span>Instagram</span><bdi dir="ltr">@<%= s.instagram %></bdi></a></li><% } %>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(s.address) %>" target="_blank" rel="noopener"><span>כתובת</span><bdi><%= s.address %></bdi></a></li>
+      </ul>
+      <p class="muted"><%= s.area_note %></p>
+      <div class="contact-actions">
+        <a class="btn btn-line" href="https://waze.com/ul?q=<%= encodeURIComponent(s.address) %>" target="_blank" rel="noopener">ניווט ב-Waze</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(s.address) %>" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <h2 class="h3">שעות פעילות</h2>
+      <%- include('partials/hours', { hours }) %>
+    </div>
+    <form class="wa-form card-soft" data-wa-form data-wa="<%= s.whatsapp %>" novalidate>
+      <h2 class="h3">שאלה מהירה</h2>
+      <p class="muted">ההודעה תיפתח ב-WhatsApp, מוכנה לשליחה.</p>
+      <label class="field"><span>שם</span><input name="name" autocomplete="name" required maxlength="60"></label>
+      <label class="field"><span>במה אפשר לעזור?</span><textarea name="msg" rows="5" required maxlength="800" placeholder="למשל: אפשר לשלב פרנץ׳ עם בנייה? כמה זמן זה לוקח?"></textarea></label>
+      <p class="form-error" data-error role="alert" hidden></p>
+      <button class="btn btn-ink" type="submit">פתיחה ב-WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

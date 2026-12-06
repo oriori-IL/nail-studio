@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/header') %>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-title">גלריית עבודות</h1>
+    <p class="lead">עבודות מהסטודיו. לחיצה על תמונה פותחת אותה בגודל מלא.</p>
+  </div>
+</section>
+<section class="gallery-section">
+  <div class="wrap">
+    <% if (categories.length > 1) { %>
+    <div class="filters" role="group" aria-label="סינון לפי סוג עבודה" data-filters>
+      <button type="button" class="chip" aria-pressed="true" data-filter="">הכול</button>
+      <% categories.forEach((c) => { %><button type="button" class="chip" aria-pressed="false" data-filter="<%= c %>"><%= c %></button><% }) %>
+    </div>
+    <% } %>
+    <div class="gallery-grid" data-gallery>
+      <% gallery.forEach((g) => { %>
+      <button type="button" class="g-item" data-cat="<%= g.category %>" data-full="<%= g.src %>" data-caption="<%= g.title %>">
+        <img src="<%= g.thumb || g.src %>" alt="<%= g.title || 'עבודת ציפורניים' %>" loading="lazy">
+        <% if (g.title) { %><span class="g-cap"><%= g.title %></span><% } %>
+      </button>
+      <% }) %>
+    </div>
+    <% if (!gallery.length) { %><p class="empty">עבודות חדשות בדרך. בינתיים אפשר לראות עוד באינסטגרם.</p><% } %>
+    <% if (s.instagram) { %>
+    <p class="gallery-more">עוד עבודות מתעדכנות כל שבוע באינסטגרם: <a href="https://instagram.com/<%= s.instagram %>" target="_blank" rel="noopener" dir="ltr">@<%= s.instagram %></a></p>
+    <% } %>
+  </div>
+</section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

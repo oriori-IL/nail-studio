@@ -1,0 +1,71 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/header') %>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-title">טיפולים ומחירון</h1>
+    <p class="lead">המחירים כוללים את כל מה שהטיפול צריך: הכנה, טיפוח עור, שמן ציפורניים וקרם ידיים בסוף. משך הטיפול משוער ומשתנה מעט לפי הציפורן.</p>
+  </div>
+</section>
+
+<section class="menu-section menu-full">
+  <div class="wrap">
+    <ul class="menu">
+      <% services.forEach((sv) => { %>
+      <li class="menu-item" id="service-<%= sv.id %>">
+        <div class="menu-row">
+          <h2 class="menu-name"><%= sv.name %></h2>
+          <span class="menu-leader" aria-hidden="true"></span>
+          <span class="menu-price"><%= sv.price_from ? 'החל מ-' : '' %>₪<%= sv.price %></span>
+        </div>
+        <div class="menu-meta">
+          <p><%= sv.description %></p>
+          <span class="menu-duration"><%= fmtDuration(sv.duration_min) %></span>
+          <a class="menu-book" href="/book?service=<%= sv.id %>" aria-label="קביעת תור ל<%= sv.name %>">לקביעת תור</a>
+        </div>
+      </li>
+      <% }) %>
+    </ul>
+    <% if (!services.length) { %><p class="empty">המחירון מתעדכן. בינתיים אפשר לשאול כל שאלה ב-<a href="<%= waLink('') %>">WhatsApp</a>.</p><% } %>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap faq-grid">
+    <h2 class="h2">לפני שמגיעים</h2>
+    <div class="faq-list">
+      <details>
+        <summary>כמה זמן מחזיק לק ג׳ל?</summary>
+        <p>בדרך כלל שלושה שבועות. אחרי זה הציפורן הטבעית צומחת ורואים רווח ליד העור. אם משהו נסדק בשבוע הראשון, מתקנים בלי תשלום.</p>
+      </details>
+      <details>
+        <summary>מה ההבדל בין בנייה למילוי?</summary>
+        <p>בנייה היא הארכה ועיצוב צורה מאפס. מילוי נעשה כל שלושה עד ארבעה שבועות על בנייה קיימת: ממלאים את אזור הצמיחה, מאזנים את המבנה ומחליפים גוון.</p>
+      </details>
+      <details>
+        <summary>יש לי ג׳ל או בנייה ממקום אחר. מה עושים?</summary>
+        <p>אפשר להזמין הסרה בנפרד, או לכתוב בהערות של התור ולהוסיף זמן. אני מסירה בעדינות ובודקת את מצב הציפורן לפני שממשיכים.</p>
+      </details>
+      <details>
+        <summary>איך מבטלים או משנים תור?</summary>
+        <p><%= s.cancellation_policy %> כך אפשר לתת את השעה ללקוחה אחרת שמחכה לה.</p>
+      </details>
+      <details>
+        <summary>איך משלמים?</summary>
+        <p>מזומן, ביט, פייבוקס או העברה בנקאית, בסוף הטיפול.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <h2 class="h2">מצאת את הטיפול שלך?</h2>
+    <a class="btn btn-ink btn-lg" href="/book">לקביעת תור</a>
+  </div>
+</section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

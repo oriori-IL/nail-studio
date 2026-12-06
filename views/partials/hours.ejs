@@ -1,0 +1,8 @@
+<dl class="hours">
+  <% hours.forEach((h) => { %>
+  <div class="<%= h.is_open ? '' : 'closed' %>">
+    <dt>יום <%= dayNames[h.weekday] %></dt>
+    <dd><% if (h.is_open) { %><bdi dir="ltr"><%= h.open %>–<%= h.close %></bdi><% } else { %>סגור<% } %></dd>
+  </div>
+  <% }) %>
+</dl>

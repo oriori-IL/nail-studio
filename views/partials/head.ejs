@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= title ? `${title} | ${s.business_name}` : `${s.business_name} | ${s.tagline}` %></title>
+<meta name="description" content="<%= s.business_name %>: <%= s.tagline %>. מניקור, לק ג׳ל, בנייה ועיצובים. קביעת תור אונליין.">
+<meta name="theme-color" content="#FBF7F4">
+<meta property="og:title" content="<%= s.business_name %>">
+<meta property="og:description" content="<%= s.hero_title %>">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&display=swap">
+<link rel="stylesheet" href="/static/css/site.css?v=<%= v %>">
+<% if (typeof extraHead !== 'undefined') { %><%- extraHead %><% } %>
+</head>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>כניסה לניהול | <%= s.business_name %></title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bellefair&display=swap">
+<link rel="stylesheet" href="/static/css/site.css?v=<%= v %>">
+<link rel="stylesheet" href="/static/css/admin.css?v=<%= v %>">
+</head>
+<body class="login-page">
+<main class="login-box">
+  <a href="/" class="brand"><span class="brand-name"><%= s.business_name %></span><span class="brand-sub">ממשק ניהול</span></a>
+  <form data-login novalidate>
+    <label class="field"><span>סיסמה</span><input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <p class="form-error" data-error role="alert" hidden></p>
+    <button class="btn btn-ink btn-block" type="submit">כניסה</button>
+  </form>
+  <a class="link-quiet back" href="/">חזרה לאתר</a>
+</main>
+<script src="/static/js/login.js?v=<%= v %>" defer></script>
+</body>
+</html>

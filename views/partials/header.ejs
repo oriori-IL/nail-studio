@@ -1,0 +1,18 @@
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="<%= s.business_name %>, לעמוד הבית">
+      <span class="brand-name"><%= s.business_name %></span>
+      <span class="brand-sub"><%= s.tagline %></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="ניווט ראשי">
+      <% [['/', 'בית'], ['/services', 'טיפולים ומחירון'], ['/gallery', 'גלריה'], ['/contact', 'יצירת קשר']].forEach(([href, label]) => { %>
+        <a href="<%= href %>" <%- path === href ? 'aria-current="page"' : '' %>><%= label %></a>
+      <% }) %>
+      <a class="btn btn-ink nav-cta" href="/book">לקביעת תור</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+      <span class="sr">תפריט</span><span class="menu-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
